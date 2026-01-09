@@ -16,9 +16,12 @@ const Bookshelf = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setBooks((books) => [...books, newBook]);
+    if (!newBook.title.trim() || !newBook.author.trim()) return;
+
+    setBooks((prevBooks) => [...prevBooks, newBook]);
+
     // Reset
-    setBooks({ title: "", author: "" });
+    setNewBook({ title: "", author: "" });
   };
   return (
     <div className="bookshelfDiv">
@@ -28,12 +31,26 @@ const Bookshelf = () => {
           <label htmlFor="title">
             Title:
             <input
+              id="title"
               type="text"
               name="title"
               value={newBook.title}
+              required
               onChange={handleInputChange}
             />
           </label>
+          <label htmlFor="author">
+            Author:
+            <input
+              id="author"
+              type="text"
+              name="author"
+              value={newBook.author}
+              required
+              onChange={handleInputChange}
+            />
+          </label>
+          <button type="submit">Add Book</button>
         </form>
       </div>
       <div className="bookCardsDiv">{/* Book cards will display here */}</div>
