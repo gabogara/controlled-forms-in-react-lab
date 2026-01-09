@@ -53,7 +53,16 @@ const Bookshelf = () => {
           <button type="submit">Add Book</button>
         </form>
       </div>
-      <div className="bookCardsDiv">{/* Book cards will display here */}</div>
+      <div className="bookCardsDiv">
+        {books.map((book, idx) => (
+          <div key={`${book.title}-${book.author}-${idx}`} className="bookCard">
+            <p>
+              <strong>{book.title}</strong>
+            </p>
+            <p>{book.author}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
